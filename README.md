@@ -2,7 +2,7 @@
 
 Plataforma web de vagas de tecnologia, desenvolvida como projeto acadêmico e de portfólio. O projeto reúne um front-end em React para listagem e busca de vagas e uma API em Node.js/Express com autenticação JWT, banco SQLite e consulta de CEP.
 
-> **Status:** em desenvolvimento. O front-end e a API já existem; a integração HTTP entre os dois é o próximo passo. Hoje a Home usa dados locais de exemplo e o login do front-end é simulado, enquanto a API já possui login real com JWT.
+> **Status:** front-end e API integrados. A Home lista e busca vagas reais da API, o login da empresa usa JWT e o Dashboard permite criar, editar e excluir as vagas da própria empresa.
 
 ## Tecnologias
 
@@ -25,16 +25,17 @@ Plataforma web de vagas de tecnologia, desenvolvida como projeto acadêmico e de
 ## Funcionalidades
 
 ### Front-end
-- Listagem de vagas de TI
-- Busca de vagas
-- Páginas de Home, Login e Dashboard
+- Listagem de vagas vindas da API, com busca
+- Login da empresa integrado à API, com token JWT salvo no navegador
+- Dashboard com as vagas da empresa logada: criar, editar e excluir
+- Estados de carregamento, erro e lista vazia
 - Navegação com React Router
 
 ### API
 - Listagem de vagas, com busca opcional por título ou empresa
 - Detalhe de uma vaga
-- Criação de vaga protegida por autenticação
-- Exclusão de vaga apenas pela empresa dona da vaga
+- Criação e edição de vaga protegidas por autenticação
+- Edição e exclusão apenas pela empresa dona da vaga
 - Login de empresa com JWT (expiração de 8 horas) e senha com hash bcrypt
 - Consulta de CEP pela API pública do ViaCEP
 - Rota de saúde da API em `GET /api/health`
@@ -93,8 +94,11 @@ Em outro terminal:
 ```bash
 cd frontend
 npm install
+cp .env.example .env
 npm run dev
 ```
+
+A variável `VITE_API_URL` aponta para a API (por padrão, `http://localhost:3001`).
 
 O Vite mostrará no terminal o endereço local do front-end.
 
@@ -117,15 +121,13 @@ Senha: 123456
 | GET | `/api/vagas?busca=` | Lista vagas, com busca opcional | Não |
 | GET | `/api/vagas/:id` | Detalha uma vaga | Não |
 | POST | `/api/vagas` | Cria uma vaga | Sim, JWT |
-| PUT | `/api/vagas/:id` | Atualiza uma vaga | — |
+| PUT | `/api/vagas/:id` | Atualiza vaga da própria empresa | Sim, JWT |
 | DELETE | `/api/vagas/:id` | Exclui vaga da própria empresa | Sim, JWT |
 | POST | `/api/auth/login` | Login da empresa, retorna JWT | Não |
 | GET | `/api/cep/:cep` | Consulta um CEP no ViaCEP | Não |
 
 ## Próximos passos
 
-- Integrar o front-end React com a API, removendo os dados mockados
-- Proteger também a rota de atualização de vaga e validar a empresa dona
 - Cadastro de empresa e de candidato
 - Candidatura a vagas
 - Testes automatizados da API e do front-end
