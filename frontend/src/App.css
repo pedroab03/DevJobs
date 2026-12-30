@@ -363,3 +363,59 @@ body.dark {
 .btn--danger:hover {
   background: #b91c1c;
 }
+.form-success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard .form-error {
+  margin-bottom: 1rem;
+}
+
+.dashboard__form {
+  width: min(640px, 100%);
+  margin-bottom: 2rem;
+}
+
+.dashboard__form h2 {
+  font-size: 1.25rem;
+}
+
+.auth-form select,
+.auth-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.auth-form select:focus,
+.auth-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.dashboard__subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
