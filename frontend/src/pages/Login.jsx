@@ -1,25 +1,30 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { loginEmpresa } from '../services/api';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
+  const [enviando, setEnviando] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
     setErro('');
+    setEnviando(true);
 
-    // Por enquanto, mock — na proxima aula conectaremos à API
-    if (email === 'contato@technova.com' && senha === '123456') {
-      login({ id: 1, nome: 'TechNova Ltda', email }, 'token-mock');
+    try {
+      const { token, empresa } = await loginEmpresa(email, senha);
+      login(empresa, token);
       navigate('/dashboard');
-      return;
+    } catch (err) {
+      setErro(err.message);
+    } finally {
+      setEnviando(false);
     }
-    setErro('Email ou senha inválidos');
   }
 
   return (
@@ -43,8 +48,8 @@ export default function Login() {
           onChange={(e) => setSenha(e.target.value)}
           required
         />
-        <button type="submit" className="btn btn--primary">
-          Entrar
+        <button type="submit" className="btn btn--primary" disabled={enviando}>
+          {enviando ? 'Entrando…' : 'Entrar'}
         </button>
       </form>
     </div>
